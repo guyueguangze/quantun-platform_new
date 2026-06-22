@@ -1,0 +1,445 @@
+// 量子金融登录页面样式
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+// 背景动画
+.background-animation {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.quantum-particles {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+
+  &:nth-child(1) {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    top: 60%;
+    right: 20%;
+    animation-delay: 2s;
+  }
+
+  &:nth-child(3) {
+    bottom: 30%;
+    left: 30%;
+    animation-delay: 4s;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.3;
+  }
+
+  50% {
+    transform: translateY(-20px) scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+// 主要内容区域
+.login-content {
+  display: flex;
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  overflow: hidden;
+
+  // 左侧品牌区域
+  .brand-section {
+    flex: 1;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+      opacity: 0.3;
+    }
+  }
+
+  .brand-content {
+    text-align: center;
+    color: white;
+    z-index: 1;
+    position: relative;
+  }
+
+  .logo-container {
+    margin-bottom: 30px;
+  }
+
+  .quantum-logo {
+    display: inline-block;
+    position: relative;
+    width: 80px;
+    height: 80px;
+  }
+
+  .quantum-circle {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    animation: quantum-rotate 4s linear infinite;
+
+    &:nth-child(1) {
+      width: 60px;
+      height: 60px;
+      top: 10px;
+      left: 10px;
+      animation-delay: 0s;
+    }
+
+    &:nth-child(2) {
+      width: 40px;
+      height: 40px;
+      top: 20px;
+      left: 20px;
+      animation-delay: -1.33s;
+      animation-direction: reverse;
+    }
+
+    &:nth-child(3) {
+      width: 20px;
+      height: 20px;
+      top: 30px;
+      left: 30px;
+      animation-delay: -2.66s;
+    }
+  }
+
+  @keyframes quantum-rotate {
+    0% {
+      transform: rotate(0deg);
+    }
+
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  .brand-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    background: linear-gradient(45deg, #fff, #f0f0f0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .brand-subtitle {
+    font-size: 1.1rem;
+    margin: 0 0 40px 0;
+    opacity: 0.9;
+    font-weight: 300;
+  }
+
+  .brand-features {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1rem;
+
+    .feature-icon {
+      font-size: 1.5rem;
+      width: 30px;
+      text-align: center;
+    }
+
+    span {
+      font-weight: 500;
+    }
+  }
+
+  // 右侧表单区域
+  .form-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    background: white;
+  }
+
+  .form-container {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  // 切换标签
+  .form-tabs {
+    display: flex;
+    position: relative;
+    margin-bottom: 40px;
+    background: #f5f7fa;
+    border-radius: 12px;
+    padding: 4px;
+  }
+
+  .tab-item {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 500;
+    color: #606266;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+
+    &.active {
+      color: #409eff;
+    }
+
+    &:hover {
+      color: #409eff;
+    }
+  }
+
+  .tab-indicator {
+    position: absolute;
+    top: 4px;
+    width: 50%;
+    height: calc(100% - 8px);
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: left 0.3s ease;
+    z-index: 1;
+  }
+
+  // 表单内容
+  .form-content {
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .form-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #303133;
+    margin: 0 0 8px 0;
+    text-align: center;
+  }
+
+  .form-subtitle {
+    font-size: 1rem;
+    color: #909399;
+    margin: 0 0 30px 0;
+    text-align: center;
+  }
+
+  // 表单样式
+  .login-form,
+  .register-form {
+    :global {
+      .ant-form-item {
+        margin-bottom: 20px;
+      }
+
+      .ant-input-affix-wrapper,
+      .ant-input {
+        border-radius: 12px;
+        border: 2px solid #e4e7ed;
+        padding: 12px 15px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+
+        &:focus,
+        &:focus-within {
+          border-color: #409eff;
+          box-shadow: 0 0 0 3px rgba(64, 158, 255, 0.1);
+        }
+
+        &:hover {
+          border-color: #409eff;
+        }
+      }
+
+      .ant-input-prefix {
+        margin-right: 10px;
+        color: #909399;
+      }
+    }
+  }
+
+  // 表单选项
+  .form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+
+    :global {
+      .ant-checkbox-wrapper {
+        color: #606266;
+        font-size: 0.9rem;
+      }
+    }
+
+    .forgot-password {
+      color: #409eff;
+      text-decoration: none;
+      font-size: 0.9rem;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    .terms-link {
+      color: #409eff;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  // 提交按钮
+  .submit-btn {
+    width: 100%;
+    height: 50px;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    &:active {
+      transform: translateY(0);
+    }
+
+    &:focus {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .login-content {
+    flex-direction: column;
+    height: auto;
+    margin: 20px;
+    max-width: none;
+
+    .brand-section {
+      padding: 30px 20px;
+      min-height: 300px;
+    }
+
+    .form-section {
+      padding: 30px 20px;
+    }
+
+    .brand-title {
+      font-size: 2rem;
+    }
+
+    .brand-features {
+      gap: 15px;
+    }
+
+    .feature-item {
+      font-size: 0.9rem;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 10px;
+  }
+
+  .login-content {
+    .brand-section {
+      padding: 20px 15px;
+      min-height: 250px;
+    }
+
+    .form-section {
+      padding: 20px 15px;
+    }
+
+    .brand-title {
+      font-size: 1.8rem;
+    }
+
+    .form-title {
+      font-size: 1.5rem;
+    }
+
+    .form-tabs {
+      margin-bottom: 30px;
+    }
+
+    .tab-item {
+      padding: 10px 15px;
+      font-size: 0.9rem;
+    }
+  }
+}

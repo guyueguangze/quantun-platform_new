@@ -1,0 +1,273 @@
+.result-display {
+  // 量子电路图区域
+  .quantum-circuit-section {
+    .quantum-circuit-card {
+      border: 1px dashed #d9d9d9;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        border-color: #1890ff;
+        box-shadow: 0 4px 12px rgba(24, 144, 255, 0.15);
+      }
+
+      .ant-card-body {
+        padding: 0;
+      }
+
+      #quantum-circuit-container {
+        padding: 20px;
+        overflow: auto;
+
+        // 美化滚动条
+        &::-webkit-scrollbar {
+          height: 8px;
+          width: 8px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f1f1f1;
+          border-radius: 4px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #c1c1c1;
+          border-radius: 4px;
+
+          &:hover {
+            background: #a8a8a8;
+          }
+        }
+      }
+    }
+
+    .ant-row {
+      .ant-statistic {
+        text-align: center;
+        padding: 16px;
+        background: #fff;
+        border-radius: 8px;
+        border: 1px solid #f0f0f0;
+        transition: all 0.3s ease;
+
+        &:hover {
+          border-color: #1890ff;
+          box-shadow: 0 2px 8px rgba(24, 144, 255, 0.1);
+        }
+
+        .ant-statistic-title {
+          color: #8c8c8c;
+          font-size: 14px;
+        }
+
+        .ant-statistic-content {
+          color: #1890ff;
+          font-size: 24px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  // 双图表容器样式
+  .dual-charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+
+    .chart-section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+
+      .chart-title {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #f0f0f0;
+        text-align: center;
+
+        h3 {
+          font-size: 16px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+      }
+    }
+  }
+
+  // 统计卡片样式
+  .statistics-row {
+    margin-bottom: 24px;
+
+    .ant-card {
+      text-align: center;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        transform: translateY(-2px);
+      }
+    }
+
+    .ant-statistic-title {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .ant-statistic-content {
+      font-size: 20px;
+    }
+  }
+
+  // 结果表格样式
+  .results-table {
+    margin-bottom: 24px;
+
+    .price-value {
+      font-weight: 600;
+      color: #1890ff;
+      font-size: 16px;
+    }
+
+    .ant-table {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+      .ant-table-thead > tr > th {
+        background-color: #fafafa;
+        font-weight: 600;
+        color: #2c3e50;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background-color: #f0f7ff;
+      }
+    }
+
+    // 双表格容器样式
+    .dual-tables-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+
+      .table-section {
+        h5 {
+          font-size: 14px;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          margin-bottom: 12px;
+        }
+      }
+    }
+  }
+
+  // 量子优势分析样式
+  .quantum-advantage {
+    margin-top: 24px;
+
+    h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 12px;
+    }
+
+    .ant-alert {
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+      .ant-alert-message {
+        font-weight: 600;
+        font-size: 15px;
+      }
+
+      .ant-alert-description {
+        p {
+          margin-bottom: 8px;
+          line-height: 1.6;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+
+        .speedup-info {
+          margin-top: 12px;
+          padding-top: 12px;
+          border-top: 1px solid #e8e8e8;
+
+          .speedup-value {
+            color: #52c41a;
+            font-size: 18px;
+            font-weight: 700;
+            margin-left: 8px;
+          }
+        }
+      }
+    }
+  }
+
+  // 响应式设计
+  @media (max-width: 1200px) {
+    .dual-charts-container {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .results-table {
+      .dual-tables-container {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .statistics-row {
+      .ant-col {
+        margin-bottom: 12px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+
+    .results-table {
+      overflow-x: auto;
+
+      .ant-table {
+        min-width: 600px;
+      }
+
+      .dual-tables-container {
+        gap: 12px;
+      }
+    }
+
+    .dual-charts-container {
+      .chart-section {
+        padding: 12px;
+
+        .chart-title h3 {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+

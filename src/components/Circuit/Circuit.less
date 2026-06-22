@@ -1,0 +1,186 @@
+.circuit-display {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+
+  .circuit-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .svg-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+  }
+
+  .circuit-svg {
+    display: block;
+    background: #ffffff;
+    cursor: default;
+    transition: background 0.2s ease;
+
+    // 拖拽悬停时的样式
+    &.drag-over {
+      background: rgba(79, 172, 254, 0.03);
+    }
+
+    // 拖拽模式时显示 grabbing 光标
+    &.drag-mode {
+      cursor: grabbing !important;
+      
+      * {
+        cursor: grabbing !important;
+      }
+    }
+  }
+
+  .qubit-lines {
+    pointer-events: none;
+  }
+
+  .circuit-gates {
+    pointer-events: auto;
+  }
+
+ 
+}
+
+// Qubit 组件样式
+.qubit-container {
+  .gate-container {
+    cursor: grab;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &:active {
+      cursor: grabbing;
+    }
+
+    &.dragging {
+      opacity: 0.6;
+      cursor: grabbing;
+    }
+  }
+
+  .selection-icon {
+    cursor: pointer;
+
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
+
+// Gate 组件样式
+.gate-element {
+  pointer-events: all;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.gate-box {
+  transition: all 0.2s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+
+  &.gate-hover {
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    transform: scale(1.05);
+  }
+}
+
+.gate-name {
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.gate-type {
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.control-point {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+.target-point {
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+}
+
+// 新插入门的动画
+.newly-inserted {
+  animation: previewPulse 1.5s infinite;
+}
+
+@keyframes previewPulse {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+// 拖拽相关样式
+.gate-container {
+  &.dragging {
+    opacity: 0.5;
+    pointer-events: none;
+    
+    * {
+      cursor: grabbing !important;
+    }
+  }
+}
+
+// 拖拽预览样式
+.drag-preview {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.8;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  animation: dragPreviewFloat 0.3s ease-out;
+}
+
+@keyframes dragPreviewFloat {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+// 拖拽目标高亮
+.drop-target-highlight {
+  stroke: #4facfe;
+  stroke-width: 3;
+  fill: rgba(79, 172, 254, 0.1);
+  animation: dropTargetPulse 1s ease-in-out infinite;
+}
+
+@keyframes dropTargetPulse {
+  0%, 100% {
+    stroke-opacity: 0.5;
+  }
+  50% {
+    stroke-opacity: 1;
+  }
+}

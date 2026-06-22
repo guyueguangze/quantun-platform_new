@@ -1,0 +1,44 @@
+.description-banner {
+  background-image: url('../../assets/images/banner1Bg.png');
+  background-repeat: round;
+  background-size: cover;
+  height: 158px;
+  border-bottom: 1px solid #f9f9fa;
+  padding: 0 90px;
+  flex-shrink: 0;
+
+  .description-content {
+    position: relative;
+    height: 100%;
+
+    &::before {
+      position: absolute;
+      content: '';
+      background-image: url('../../assets/images/banner1.png');
+      background-repeat: round;
+      background-size: cover;
+      top: 0;
+      bottom: 0;
+      right: 0;
+      width: 400px;
+      display: inline-block;
+    }
+
+    .description-title {
+      font-size: 34px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      padding-top: 35px;
+    }
+
+    .description-subtitle {
+      font-size: 20px;
+      color: #6b7280;
+      margin-bottom: 20px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+

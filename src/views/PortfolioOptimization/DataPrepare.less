@@ -1,0 +1,66 @@
+.data-prepare-section {
+  .section-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1890ff;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+  }
+
+  .search-area {
+    margin-bottom: 16px;
+
+    .ant-select {
+      .ant-select-selector {
+        border-radius: 6px;
+      }
+    }
+
+    .ant-btn {
+      border-radius: 6px;
+      height: 32px;
+    }
+  }
+
+  .table-area {
+    background: linear-gradient(135deg, #667eea08 0%, #764ba208 100%);
+    border: 1px solid #e8e8f5;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+
+    .ant-table {
+      background: transparent;
+
+      .ant-table-thead > tr > th {
+        background: transparent;
+        border-bottom: 2px solid #e8e8f5;
+        font-weight: 600;
+      }
+
+      .ant-table-tbody > tr > td {
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background: rgba(24, 144, 255, 0.05);
+      }
+    }
+  }
+
+  .action-area {
+    text-align: right;
+
+    .ant-btn {
+      border-radius: 6px;
+    }
+  }
+}
+

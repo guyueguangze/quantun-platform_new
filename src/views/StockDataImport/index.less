@@ -1,0 +1,128 @@
+.stock-data-import-page {
+  min-height: calc(100vh - 72px);
+  padding: 24px;
+  background:
+    linear-gradient(180deg, rgba(248, 250, 252, 0.96), rgba(241, 245, 249, 0.94)),
+    repeating-linear-gradient(90deg, rgba(15, 23, 42, 0.035) 0 1px, transparent 1px 72px);
+
+  .stock-import-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+      color: #172033;
+      letter-spacing: 0;
+    }
+
+    .ant-typography {
+      max-width: 760px;
+      margin: 8px 0 0;
+      color: #64748b;
+    }
+  }
+
+  .ant-card {
+    border-radius: 8px;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #172033;
+    font-size: 15px;
+    font-weight: 700;
+
+    .anticon {
+      color: #0f766e;
+    }
+  }
+
+  .table-heading {
+    justify-content: flex-start;
+
+    .ant-typography {
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .ant-btn {
+      margin-left: auto;
+    }
+  }
+
+  .source-card {
+    height: 100%;
+  }
+
+  .source-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+
+    .ant-radio-button-wrapper {
+      text-align: center;
+    }
+  }
+
+  .source-status {
+    display: grid;
+    gap: 8px;
+    margin-top: 16px;
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+
+  .filter-form {
+    .ant-checkbox-group {
+      display: grid;
+      gap: 8px;
+    }
+  }
+
+  .metric-card {
+    .ant-statistic-title {
+      color: #64748b;
+    }
+
+    .ant-statistic-content {
+      color: #172033;
+      font-size: 22px;
+    }
+  }
+
+  .preview-card,
+  .jobs-card {
+    margin-top: 16px;
+  }
+
+  .selection-alert {
+    margin-bottom: 12px;
+  }
+
+  .import-progress {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f0fdfa;
+  }
+}
+
+@media (max-width: 768px) {
+  .stock-data-import-page {
+    padding: 14px;
+
+    .stock-import-header {
+      flex-direction: column;
+    }
+  }
+}

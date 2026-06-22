@@ -1,0 +1,114 @@
+.drag-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+// 跟随鼠标的预览
+.mouse-follow-preview {
+  .gate-icon {
+    // width: 40px;
+    // height: 40px;
+    // border-radius: 4px;
+    // display: flex;
+    // align-items: center;
+    // justify-content: center;
+    // border: 1px solid #409EFF;
+    // box-shadow: 0 2px 8px rgba(64, 158, 255, 0.3);
+
+    .gate-symbol {
+      // color: white;
+      // font-size: 14px;
+      // font-weight: bold;
+      // text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+}
+
+// 网格对齐的预览
+.grid-aligned-preview {
+  position: relative;
+  pointer-events: none;
+
+  .gate-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    background-color: rgba(0, 0, 0, 0.2) !important;
+
+    .gate-symbol {
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  .preview-center-point {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.8;
+  }
+}
+
+// .drag-indicator {
+//   position: absolute;
+//   top: -30px;
+//   left: 50%;
+//   transform: translateX(-50%);
+//   display: flex;
+//   flex-direction: column;
+//   align-items: center;
+//   background: rgba(64, 158, 255, 0.9);
+//   color: white;
+//   padding: 4px 8px;
+//   border-radius: 4px;
+//   font-size: 12px;
+//   white-space: nowrap;
+
+//   .drag-icon {
+//     font-size: 14px;
+//     margin-bottom: 2px;
+//   }
+
+//   .drag-text {
+//     font-weight: 500;
+//   }
+// }
+
+/* 拖拽状态样式 */
+.drag-preview.dragging {
+  opacity: 0.8;
+  // transform: scale(1.05);
+}
+
+/* 拖拽结束动画 */
+.drag-preview.drag-end {
+  animation: dragEndFade 0.3s ease-out;
+}
+
+// @keyframes dragEndFade {
+//   0% {
+//     opacity: 1;
+//     transform: scale(1.1);
+//   }
+
+//   100% {
+//     opacity: 0;
+//     transform: scale(0.8);
+//   }
+// }
+

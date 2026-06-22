@@ -1,0 +1,437 @@
+.result-card {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+  .card-title {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: #262626;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #f0f0f0;
+
+    > span {
+      margin-left: 8px;
+    }
+
+    .anticon {
+      color: #52c41a;
+      font-size: 20px;
+    }
+  }
+
+  .loading-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+  }
+
+  .result-stats {
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #fafafa;
+    border-radius: 8px;
+
+    .ant-col {
+      margin-bottom: 16px;
+
+      @media (min-width: 768px) {
+        margin-bottom: 0;
+      }
+    }
+
+    .ant-statistic {
+      .ant-statistic-title {
+        color: #8c8c8c;
+        font-size: 14px;
+      }
+
+      .ant-statistic-content {
+        font-size: 24px;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .quantum-circuit-section {
+    margin-top: 24px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+
+    .ant-typography {
+      margin-bottom: 16px;
+      color: #262626;
+      font-weight: 600;
+
+      .anticon {
+        color: #1890ff;
+      }
+    }
+
+    .quantum-circuit-card {
+      border: 1px solid #e8e8e8;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+
+      // 确保 Card 内部不限制宽度
+      .ant-card-body {
+        padding: 0;
+        overflow: hidden;
+      }
+
+      #quantum-circuit-container {
+        padding: 20px;
+        min-height: 300px;
+        max-height: 600px;
+        overflow: auto;
+        display: block;
+        background: #fff;
+        
+        // 自定义滚动条（横向+纵向）
+        &::-webkit-scrollbar {
+          height: 10px;
+          width: 10px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f5f5f5;
+          border-radius: 5px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #bfbfbf;
+          border-radius: 5px;
+
+          &:hover {
+            background: #999;
+          }
+        }
+
+        // 滚动条角落
+        &::-webkit-scrollbar-corner {
+          background: #f5f5f5;
+        }
+        
+        // 确保电路图容器可以横向滚动
+        > div {
+          width: max-content;
+          min-width: 100%;
+          height: auto;
+          min-height: 280px;
+        }
+
+        // 电路图显示区域
+        .circuit-display {
+          width: max-content !important;
+          min-width: 100%;
+          height: 100% !important;
+          min-height: 280px;
+          overflow: visible !important;
+          
+          &.preview-mode {
+            opacity: 1;
+            
+            .circuit-svg {
+              background: #fff;
+            }
+          }
+          
+          .circuit-container {
+            width: max-content !important;
+            min-width: 100%;
+            height: 100% !important;
+          }
+          
+          .svg-wrapper {
+            width: max-content !important;
+            min-width: 100%;
+            height: 100% !important;
+          }
+          
+          .circuit-svg {
+            display: block;
+            width: auto !important;
+            max-width: none !important;
+            height: auto;
+            background: #fff;
+          }
+        }
+
+        // 空态提示文字样式
+        .ant-typography {
+          text-align: center;
+          width: 100%;
+          padding: 40px;
+          color: #bfbfbf;
+        }
+      }
+    }
+
+    .ant-row {
+      margin-top: 16px;
+
+      .ant-statistic-title {
+        font-size: 13px;
+        color: #8c8c8c;
+      }
+
+      .ant-statistic-content {
+        font-size: 20px;
+        color: #1890ff;
+      }
+    }
+  }
+
+  .result-alert {
+    margin: 24px 0;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .no-risk-container {
+    margin: 24px 0;
+    padding: 20px;
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    border-radius: 8px;
+
+    .ant-result {
+      padding: 24px 0;
+    }
+
+    .ant-result-title {
+      color: #52c41a;
+      font-weight: 600;
+    }
+
+    .ant-result-subtitle {
+      color: #595959;
+      font-size: 14px;
+    }
+  }
+
+  .result-details {
+    margin-top: 24px;
+
+    .results-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    .combination-group {
+      margin-bottom: 24px;
+      padding: 20px;
+      background: #fff9f0;
+      border: 1px solid #ffe7ba;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+
+      &:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .group-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fa8c16;
+        margin-bottom: 16px;
+      }
+
+      .array-display {
+        display: flex;
+        gap: 12px;
+        padding: 16px;
+        background: #fff;
+        border-radius: 6px;
+        overflow-x: auto;
+        margin-bottom: 16px;
+        border: 1px solid #f0f0f0;
+
+        &::-webkit-scrollbar {
+          height: 6px;
+        }
+
+        &::-webkit-scrollbar-track {
+          background: #f0f0f0;
+          border-radius: 3px;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          background: #bfbfbf;
+          border-radius: 3px;
+
+          &:hover {
+            background: #8c8c8c;
+          }
+        }
+
+        .array-element {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 8px;
+          min-width: 60px;
+          padding: 8px;
+          border-radius: 6px;
+          transition: all 0.3s ease;
+
+          &.highlight {
+            background: #fff1f0;
+            border: 2px solid #ff4d4f;
+            transform: scale(1.05);
+
+            .element-tag {
+              font-weight: 600;
+              font-size: 16px;
+            }
+
+            .element-index {
+              color: #ff4d4f;
+              font-weight: 600;
+            }
+          }
+
+          .element-tag {
+            font-size: 15px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+          }
+
+          .element-index {
+            font-size: 12px;
+            color: #8c8c8c;
+            font-weight: 500;
+          }
+        }
+      }
+
+      .combination-info {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px;
+        background: #fff;
+        border-radius: 6px;
+        font-size: 14px;
+        color: #595959;
+
+        > span:first-child {
+          font-weight: 600;
+          color: #262626;
+        }
+
+        .ant-tag {
+          margin: 0;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .card-title {
+      font-size: 16px;
+
+      .ant-tag {
+        float: none !important;
+        margin-top: 8px;
+      }
+    }
+
+    .result-stats {
+      padding: 16px;
+
+      .ant-statistic-content {
+        font-size: 20px;
+      }
+    }
+
+    .quantum-circuit-section {
+      padding: 16px;
+
+      .quantum-circuit-card {
+        #quantum-circuit-container {
+          padding: 12px;
+          min-height: 240px;
+          max-height: 500px;
+          
+          > div {
+            min-height: 220px;
+            width: max-content;
+            min-width: 100%;
+          }
+
+          .circuit-display {
+            min-height: 220px;
+            width: max-content;
+            min-width: 100%;
+            
+            .circuit-container,
+            .svg-wrapper {
+              width: max-content;
+              min-width: 100%;
+            }
+            
+            .circuit-svg {
+              width: auto;
+              max-width: none;
+            }
+          }
+        }
+      }
+
+      .ant-row {
+        .ant-col {
+          margin-bottom: 12px;
+
+          &:last-child {
+            margin-bottom: 0;
+          }
+        }
+
+        .ant-statistic-content {
+          font-size: 18px;
+        }
+      }
+    }
+
+    .result-details {
+      .combination-group {
+        padding: 16px;
+
+        .array-display {
+          gap: 8px;
+
+          .array-element {
+            min-width: 50px;
+            padding: 6px;
+
+            .element-tag {
+              font-size: 14px;
+              padding: 2px 6px;
+            }
+          }
+        }
+
+        .combination-info {
+          padding: 10px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}

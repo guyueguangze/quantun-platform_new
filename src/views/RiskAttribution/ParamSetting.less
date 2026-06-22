@@ -1,0 +1,70 @@
+.param-setting-section {
+  .section-title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1890ff;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+  }
+
+  .param-form {
+    .ant-form-item {
+      margin-bottom: 16px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .ant-form-item-label {
+      padding-bottom: 6px;
+
+      label {
+        font-size: 14px;
+        color: #595959;
+        font-weight: 500;
+
+        &::before {
+          display: none !important;
+        }
+      }
+    }
+
+    .ant-input-number {
+      width: 100%;
+      border-radius: 6px;
+
+      &:hover,
+      &:focus {
+        border-color: #1890ff;
+        box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+      }
+    }
+  }
+
+  .scheme-link {
+    color: #1890ff;
+    text-decoration: none;
+    padding: 2px 8px;
+    border-radius: 4px;
+    transition: all 0.3s;
+    font-weight: 500;
+    border: 1px solid transparent;
+    background-color: rgba(24, 144, 255, 0.05);
+
+    &:hover {
+      color: #40a9ff;
+      background-color: #e6f7ff;
+      border-color: #bae7ff;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+  }
+}

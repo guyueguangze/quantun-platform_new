@@ -1,0 +1,85 @@
+.admin-layout {
+  min-height: 100vh;
+
+  .logo {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 0;
+    padding: 0 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    gap: 12px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    span {
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .admin-header {
+    box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08);
+
+    .header-left {
+      display: flex;
+      align-items: center;
+
+      .page-title {
+        font-size: 18px;
+        font-weight: 500;
+        color: #333;
+      }
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+
+      .user-info {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        padding: 0 12px;
+        height: 40px;
+        border-radius: 4px;
+        transition: all 0.3s;
+
+        &:hover {
+          background: rgba(0, 0, 0, 0.05);
+        }
+
+        span {
+          max-width: 120px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+      }
+    }
+  }
+}
+

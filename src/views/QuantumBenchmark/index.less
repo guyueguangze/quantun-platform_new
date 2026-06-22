@@ -1,0 +1,445 @@
+.quantum-benchmark-page {
+  position: relative;
+  height: calc(100vh - 72px);
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #eef3f8;
+  color: #1f2937;
+
+  .benchmark-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(246, 248, 251, 0.86);
+    backdrop-filter: blur(3px);
+
+    .loading-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: #475467;
+      font-size: 14px;
+      font-weight: 600;
+    }
+  }
+
+  .benchmark-header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 22px;
+    border-bottom: 1px solid #dbe4ef;
+    background: #fbfdff;
+
+    h2 {
+      margin: 0;
+      color: #172033;
+      font-size: 21px;
+      font-weight: 750;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 6px 0 0;
+      max-width: 860px;
+      color: #667085;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .benchmark-actions {
+      flex-shrink: 0;
+      display: flex;
+      gap: 10px;
+    }
+  }
+
+  .real-timer-board {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1.25fr 1fr 1fr 1fr;
+    gap: 1px;
+    border-bottom: 1px solid #dbe4ef;
+    background: #dbe4ef;
+
+    .timer-cell {
+      min-width: 0;
+      padding: 14px 18px;
+      background: #ffffff;
+
+      &.primary {
+        background: #f8fbff;
+
+        strong {
+          font-size: 36px;
+          letter-spacing: 0;
+        }
+      }
+
+      &.active {
+        background: #ecfeff;
+      }
+
+      &.highlight {
+        background: #fffaf4;
+      }
+
+      .timer-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-bottom: 6px;
+        color: #667085;
+        font-size: 12px;
+      }
+
+      strong {
+        display: block;
+        overflow: hidden;
+        color: #172033;
+        font-size: 24px;
+        line-height: 1.15;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      small {
+        display: block;
+        margin-top: 4px;
+        color: #8a95a7;
+        font-size: 12px;
+      }
+    }
+  }
+
+  .real-action-strip {
+    flex: 0 0 190px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border-bottom: 1px solid #dbe4ef;
+    background: #dbe4ef;
+
+    .real-action {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      align-items: stretch;
+      gap: 18px;
+      padding: 12px 22px;
+      background: #ffffff;
+    }
+
+    .action-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .action-kicker {
+      display: block;
+      margin-bottom: 3px;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      display: block;
+      color: #172033;
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.2;
+    }
+
+    small {
+      display: block;
+      margin-top: 4px;
+      color: #667085;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .action-controls {
+      min-width: 156px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .mini-progress {
+      width: 86px;
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #e2e8f0;
+
+      span {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #0891b2;
+        transition: width 0.18s ease;
+      }
+    }
+
+    .target-circuit-card {
+      flex: 1;
+      min-height: 0;
+      margin-top: 8px;
+      overflow: hidden;
+      border: 1px solid #e3eaf3;
+      border-radius: 6px;
+      background: #ffffff;
+
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    .target-qasm-card {
+      flex: 1;
+      min-height: 0;
+      margin: 8px 0 0;
+      overflow: auto;
+      padding: 8px 10px;
+      border: 1px solid #e3eaf3;
+      border-radius: 6px;
+      background: #fffaf4;
+      color: #334155;
+      font-size: 12px;
+      line-height: 1.42;
+      white-space: pre;
+    }
+  }
+
+  .benchmark-workspace {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 300px minmax(420px, 1fr) 480px;
+    overflow: hidden;
+  }
+
+  .benchmark-left,
+  .benchmark-center,
+  .benchmark-right {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+
+  .benchmark-left {
+    border-right: 1px solid #dbe4ef;
+  }
+
+  .benchmark-right {
+    min-width: 0;
+    border-left: 1px solid #dbe4ef;
+  }
+
+  .panel-title {
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 16px;
+    border-bottom: 1px solid #e3eaf3;
+    background: #fbfdff;
+
+    span {
+      color: #172033;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .title-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #667085;
+      font-size: 12px;
+    }
+  }
+
+  .task-panel {
+    flex: 0 0 auto;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e3eaf3;
+    background: #f8fbff;
+
+    > span {
+      display: block;
+      margin-bottom: 8px;
+      color: #667085;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .task-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+  }
+
+  .manual-panel {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+
+    .quantum-toolbar {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      background: #ffffff;
+    }
+  }
+
+  .benchmark-center {
+    min-width: 0;
+
+    .circuit-preview {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      background: #ffffff;
+
+      .circuit-display {
+        height: 100%;
+      }
+    }
+  }
+
+  .qasm-editor-shell {
+    flex: 1;
+    min-height: 190px;
+    overflow: hidden;
+
+    .code-editor {
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+
+      .editor-toolbar,
+      .editor-footer {
+        background: #fbfdff;
+      }
+
+      .editor-container {
+        min-height: 0;
+      }
+    }
+  }
+
+  .result-table {
+    flex: 0 0 230px;
+    border-top: 1px solid #e3eaf3;
+
+    .ant-table {
+      border-radius: 0;
+    }
+
+    .ant-table-thead > tr > th {
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ant-table-tbody > tr > td {
+      font-size: 12px;
+    }
+  }
+
+  .ant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 1360px) {
+  .quantum-benchmark-page {
+    .benchmark-workspace {
+      grid-template-columns: 280px minmax(380px, 1fr) 420px;
+    }
+
+    .real-action-strip {
+      .real-action {
+        gap: 12px;
+      }
+    }
+  }
+}
+
+@media (max-width: 980px) {
+  .quantum-benchmark-page {
+    height: auto;
+    min-height: calc(100vh - 64px);
+    overflow: auto;
+
+    .benchmark-header {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .real-timer-board,
+    .real-action-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .real-action-strip {
+      .real-action {
+        grid-template-columns: 1fr;
+      }
+
+      .action-controls {
+        min-width: 0;
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+    }
+
+    .benchmark-workspace {
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+    }
+
+    .benchmark-left,
+    .benchmark-center,
+    .benchmark-right {
+      min-height: 420px;
+      border: 0;
+      border-bottom: 1px solid #dbe4ef;
+    }
+
+    .benchmark-center {
+      height: 520px;
+    }
+
+    .benchmark-right {
+      min-height: 660px;
+    }
+  }
+}

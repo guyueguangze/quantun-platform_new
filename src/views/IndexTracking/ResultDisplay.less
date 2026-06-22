@@ -1,0 +1,119 @@
+.it-result {
+  padding: 4px 0;
+
+  // KPI 卡片
+  .kpi-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .kpi-icon {
+      font-size: 22px;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kpi-body {
+      flex: 1;
+      min-width: 0;
+
+      .kpi-label {
+        font-size: 12px;
+        color: #8c8c8c;
+        margin-bottom: 4px;
+        white-space: nowrap;
+      }
+
+      .kpi-value {
+        font-size: 20px;
+        font-weight: 700;
+        color: #262626;
+        line-height: 1.2;
+
+        .kpi-sub {
+          font-size: 14px;
+          font-weight: 400;
+          color: #8c8c8c;
+        }
+
+        .kpi-unit {
+          font-size: 13px;
+          font-weight: 400;
+          color: #8c8c8c;
+          margin-left: 2px;
+        }
+      }
+    }
+
+    &.kpi-solver {
+      background: linear-gradient(135deg, #f0f5ff 0%, #e6f7ff 100%);
+      border-color: #bae7ff;
+
+      .kpi-icon {
+        background: #e6f7ff;
+        color: #1890ff;
+      }
+    }
+
+    &.kpi-assets {
+      background: linear-gradient(135deg, #f6ffed 0%, #f0fff0 100%);
+      border-color: #b7eb8f;
+
+      .kpi-icon {
+        background: #f6ffed;
+        color: #52c41a;
+      }
+    }
+
+    &.kpi-te-train {
+      background: linear-gradient(135deg, #fff7e6 0%, #fffbe6 100%);
+      border-color: #ffd591;
+
+      .kpi-icon {
+        background: #fff7e6;
+        color: #fa8c16;
+      }
+    }
+
+    &.kpi-te-val {
+      background: linear-gradient(135deg, #fff0f6 0%, #fff0ff 100%);
+      border-color: #ffadd2;
+
+      .kpi-icon {
+        background: #fff0f6;
+        color: #eb2f96;
+      }
+    }
+  }
+
+  // 信息条
+  .info-band {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: #fafafa;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  // 持仓表格行
+  .holding-row {
+    &:hover td {
+      background: #f0f5ff !important;
+    }
+  }
+}

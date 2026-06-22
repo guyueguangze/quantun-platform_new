@@ -1,0 +1,102 @@
+.algorithm-selection {
+  .form-section {
+    margin-bottom: 16px;
+
+    .section-header-with-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+
+      .section-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0;
+        padding-bottom: 8px;
+        border-bottom: 2px solid #67c23a;
+        flex: 1;
+      }
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #2c3e50;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #67c23a;
+    }
+
+
+    .algorithm-checkboxes {
+      .algorithm-checkbox {
+        border: 2px solid #d9d9d9;
+        border-radius: 8px;
+        padding: 12px;
+        transition: all 0.3s;
+        height: 100%;
+        display: flex;
+        align-items: center;
+
+        &.active {
+          border-color: #1890ff;
+          background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+          box-shadow: 0 2px 8px rgba(24, 144, 255, 0.2);
+        }
+
+        &:hover {
+          border-color: #40a9ff;
+          box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+        }
+
+        .ant-checkbox-wrapper {
+          width: 100%;
+          font-weight: 500;
+
+          .ant-checkbox {
+            top: 0;
+          }
+
+          span:not(.ant-checkbox) {
+            padding-left: 8px;
+          }
+        }
+      }
+    }
+
+    .params-form {
+      .ant-row {
+        margin-bottom: 8px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+
+      .ant-form-item {
+        margin-bottom: 0;
+
+        .ant-input-number {
+          width: 100%;
+        }
+      }
+
+      .ant-form-item-label > label {
+        font-weight: 500;
+        font-size: 13px;
+      }
+    }
+  }
+
+  @media (max-width: 576px) {
+    .form-section {
+      .algorithm-checkboxes {
+        .algorithm-checkbox {
+          padding: 10px;
+        }
+      }
+    }
+  }
+}
+

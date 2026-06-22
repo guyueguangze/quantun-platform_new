@@ -1,0 +1,59 @@
+.task-manage {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.task-header {
+  height: 64px;
+  line-height: 64px;
+  padding: 0 90px;
+  border-bottom: 1px solid #f9f9fa;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.header-right {
+  font-size: 18px;
+  color: #000;
+  font-weight: 500;
+  position: relative;
+  padding-left: 24px;
+
+  &::before {
+    background: #edeef0;
+    width: 1px;
+    height: 16px;
+    content: '';
+    display: inline-block;
+    left: 12px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+.task-content {
+  flex: 1;
+  padding: 0 90px;
+  overflow-y: auto;
+}
+
+.auto-width {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
